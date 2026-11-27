@@ -1,17 +1,35 @@
-from load_data import load_file
-def count_frequency(items): 
-    counts = {}
+from datetime import date
+def count_frequency(items: list) -> dict[str,int]: 
+    counts : dict[str,int] = {}
     for item in items: 
         counts[item] = counts.get(item, 0) + 1 
     return counts
 
-def most_frequent(count_obj: dict,n):
+def most_frequent(count_obj: dict[str, int],n: int| None = 10) -> list[tuple[str,int]]:
     # this functions return the n frequent items
     ordered_count = sorted(count_obj.items(), key = lambda item: item[1], reverse = True)
-    top_frequent = ordered_count[:n]
-    return top_frequent    
+    if n is None : 
+        return ordered_count
+    if n <= 0: 
+        return []
+    return ordered_count[:n] 
+def extract_day(records: list) -> dict: 
+    for record in records:  
+        record_datetime = record.dateadded
+        if record_datetime is None or not record_datetime.strip(): 
+            continue    
+        if record_datetime:     
+            obj_date, obj_time_utc = record_datetime.strip().split(" ")
+        a = count_frequency(obj_date)
+    return a   
+    
+def normalize_value(value: object, default: str | None = "unknown") -> str | None:
+    if value is None:
+        return default
+    cleaned = str(value).strip().lower()
+    return cleaned if cleaned else default
 
-def generate_local_report(records):
+def generate_local_report(records: list) ->dict:
     status_counts = count_frequency(record.url_status for record in records)
     scheme_counts = count_frequency(record.scheme for record in records)
     hostname_counts = count_frequency(record.hostname for record in records)

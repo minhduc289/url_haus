@@ -7,5 +7,3 @@ def menu():
     print("2. Summary ")
     print("3. Exit")
     print("====================")
-    
-menu()

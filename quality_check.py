@@ -1,8 +1,8 @@
 from urllib.parse import urlparse, urlsplit
 from datetime import datetime, timezone
 from load_data import load_file
-
-def count_duplicated_url(records):
+#
+def find_duplicated_url(records):
     count = {}
     for obj in records: 
         url = obj.url 
@@ -32,7 +32,7 @@ def check_malformed_url(url):
     try:
         parsed = urlsplit(url)
 
-        if parsed.scheme not in ("http", "https"):
+        if parsed.scheme not in ("http", "https","ftp"):
             errors.append("Invalid or unsupported URL scheme")
 
         if not parsed.hostname:
@@ -51,13 +51,13 @@ def find_malformed_urls(records):
     malformed = []
 
     for obj in records:
-        errors = check_malformed_url(obj.url)
+        error = check_malformed_url(obj.url)
 
-        if errors:
+        if error:
             malformed.append({
                 "id": obj.id,
                 "url": obj.url,
-                "errors": errors
+                "errors": error
             })
 
     return malformed
@@ -83,7 +83,7 @@ def check_datetime(record):
 
     # 4. Return valid only after passing all checks
     return []
-def invalid_datetime(list_objs):
+def find_invalid_datetime(list_objs):
     invalid_obj = []
     for obj in list_objs:  
         error = check_datetime(obj)
@@ -94,4 +94,5 @@ def invalid_datetime(list_objs):
                 "error" : error
             }) 
     return invalid_obj 
-
+# inconsistent dict keys (errors vs error)
+# Order of checks in check_malformerd_url 
