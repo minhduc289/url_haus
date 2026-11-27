@@ -1,32 +1,46 @@
-import json
 from dataclasses import dataclass
 from typing import Optional
 from urllib.parse import urlparse
-from collections import Counter
+from datetime import datetime
 @dataclass 
 class ThreatRecord: 
-    id : int 
+    id : str 
     url: str 
     url_status : str
     url_link : str
     threat : str
-    tags : list 
+    tags : Optional[list]
     reporter: str
     dateadded : str
     last_online : Optional[str] = None
     def __post_init__(self):
-        # Automatically parse the URL string into components upon creation
+        # Automatically parse the URL string into components upon creation 
         self._parsed_url = urlparse(self.url)
+        if not self.dateadded : 
+            self._added_at = None
+        try : 
+            date_time = datetime.strptime(self.dateadded, "%Y-%m-%d %H:%M:%S UTC")
+            self._added_at = date_time
+        except ValueError: 
+            self._
+'''urlparse sẽ raise error khi, hiện tại không có url nào raise error cả '''
+            
+        # what if urlparse raise Errors => the program crashes
 
     @property
     def scheme(self) -> str:
         return self._parsed_url.scheme
+    
 
     @property
     def hostname(self) -> str:
         # urlparse might return None if the URL is malformed, so we return an empty string safely
+        # CHỗ này có "" vì nếu scheme không có thì urlparse sẽ turn về "" chứ không phải None
         return self._parsed_url.hostname or ""
 
     @property
     def path(self) -> str:
         return self._parsed_url.path
+    
+# I have to parse datetime to obj.date = date obj.time = time 
+# How can I do this ? 

@@ -16,7 +16,6 @@ def find_duplicated_url(records):
 
 def check_malformed_url(url):
     errors = []
-
     if not isinstance(url, str):
         return ["URL is not a string"]
 
@@ -47,12 +46,20 @@ def check_malformed_url(url):
         errors.append("URL contains invalid structure")
 
     return errors
+def summarize_malformed_urls(records): 
+# If check URL based on the above function check, this function doens't catch the URL not string and empty because 
+#error = []
+    total_malformed = 0 
+    for record in records : 
+        error = check_malformed_url(record)
+        if error: 
+            total_malformed += 1 
+    return {"total_malformed": total_malformed}
 def find_malformed_urls(records):
     malformed = []
 
     for obj in records:
         error = check_malformed_url(obj.url)
-
         if error:
             malformed.append({
                 "id": obj.id,
