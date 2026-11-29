@@ -1,16 +1,58 @@
 from load_data import load_file
-objs = load_file()
-def filter_by_date(date: str):
-    for obj in objs:
-        dateadded = obj.dateadded
-        if not dateadded: 
+from datetime import date
+def filter_by_tag (records, tag = None) -> list: 
+    list_tag = []
+    if not tag : 
+        return records
+    for record in records : 
+        if not record.tags: 
             continue
-def filter_by_status(status: str): 
-    pass 
-def filter_by_threatName(threatName: str): 
-    pass 
-def filter_by_tagName(tagName: str): 
-    pass 
-def filter_by_reporterName(reporterName: str): 
-    pass
-     
+        else : 
+            if tag in record.tags: 
+                list_tag.append(record)
+    return list_tag
+def filter_by_status (records, status = None) -> list: 
+    if not status : 
+        return records
+    list_status = []
+    for record in records : 
+        if record.url_status: 
+            if record.url_status == status : 
+# an empty list is equal to not record tag 
+                list_status.append(record)
+    return list_status
+def filter_by_date(records, date_from = None, date_to = None ):
+    list_records = []
+    if not date_from and not date_to : 
+        return records
+# các trường hợp edge case là nếu date_from > date_to thì sao, khoảng thời gian out of range, hai khoảng thời gian bằng nhau
+    for record in records :
+        if not record.added_at : 
+            continue
+        if date_from and date_to : 
+             if date_from <= record.date <= date_to:
+                 list_records.append(record)
+        if date_from and not date_to: 
+            if record.date >= date_from:
+                list_records.append(record)
+        if date_to and not date_from: 
+            if record.date <= date_to:
+                list_records.append(record)
+    return list_records
+def filter_by_hostname(records, hostname = None):
+    if not hostname : 
+        return records 
+    list_record = []
+    for record in records : 
+        if not record.hostname: 
+            continue 
+        if record.hostname == hostname: 
+            list_record.append(record)
+    return list_record
+def filter_records(records, tag=None, status=None, hostname = None, date_from = None, date_to = None):
+    result = filter_by_tag(records, tag)
+    result = filter_by_status(result, status)
+    result = filter_by_hostname(result, hostname)
+    result = filter_by_date(result, date_from, date_to)
+    return result
+
