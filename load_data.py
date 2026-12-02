@@ -1,7 +1,7 @@
 import json
 from models import ThreatRecord
-def load_file(): 
-    with open("dataset.json") as file :
+def load_file(path): 
+    with open(path) as file :
         data = json.load(file)
     list_records = []
     for id, records in data.items() : 

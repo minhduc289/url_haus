@@ -27,7 +27,7 @@ def filter_by_date(records, date_from = None, date_to = None ):
         return records
 # các trường hợp edge case là nếu date_from > date_to thì sao, khoảng thời gian out of range, hai khoảng thời gian bằng nhau
     for record in records :
-        if not record.added_at : 
+        if not record.date : 
             continue
         if date_from and date_to : 
              if date_from <= record.date <= date_to:

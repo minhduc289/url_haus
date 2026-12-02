@@ -21,16 +21,14 @@ class ThreatRecord:
     #Sự khác nhau giữa hai phương thức
     
         if not self.dateadded : 
-            self._added_at = None
+            self._added_at = self.date = self.time = None
         else:
             try : 
                 self._added_at = datetime.strptime(self.dateadded, "%Y-%m-%d %H:%M:%S UTC")
                 self.date = self._added_at.date()
                 self.time = self._added_at.time() 
             except (ValueError,TypeError): 
-                self._added_at = None
-                self.date = None
-                self.time = None
+                self._added_at = self.date = self.time = None
                 
     #urlparse sẽ raise error khi, hiện tại không có url nào raise error cả 
 # sử dụng '''''' để làm chú thích làm ảnh hưởng tới code           

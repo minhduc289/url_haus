@@ -1,4 +1,5 @@
 from datetime import date
+from load_data import load_file
 def count_frequency(items: list) -> dict[str,int]: 
     counts : dict[str,int] = {}
     for item in items: 
@@ -13,15 +14,8 @@ def most_frequent(count_obj: dict[str, int],n: int| None = 10) -> list[tuple[str
     if n <= 0: 
         return []
     return ordered_count[:n] 
-def extract_day(records: list) -> dict: 
-    for record in records:  
-        record_datetime = record.dateadded
-        if record_datetime is None or not record_datetime.strip(): 
-            continue    
-        if record_datetime:     
-            obj_date, obj_time_utc = record_datetime.strip().split(" ")
-        a = count_frequency(obj_date)
-    return a   
+def extract_day(records: list) -> dict:
+    return count_frequency( record.date for record in records if record.date )
     
 def normalize_value(value: object, default: str | None = "unknown") -> str | None:
     if value is None:
