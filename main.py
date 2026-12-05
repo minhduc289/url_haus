@@ -1,5 +1,5 @@
 from load_data import load_file
-from datetime import datetime
+from datetime import date
 from local_filtering import filter_records
 from summarize import generate_local_report
 from quality_check import find_duplicated_url, find_malformed_urls, check_datetime
@@ -19,39 +19,55 @@ def menu():
             print("=======Exit=======") 
             break
         if user == "1": 
-            return generate_local_report(records)
+            print(generate_local_report(records))
         if user == "2":
-            tag = ask_text()
+            tag = ask_tag(records)
             status = ask_status()
-            hostname_suffix = ask_text()
+            hostname = ask_hostname()
             date_from = ask_date()
             date_to = ask_date()
-            return filter_records(records, tag, status, hostname_suffix, date_from, date_to)
+            print(filter_records(records, tag, status, hostname, date_from, date_to))
         if user == "3":
             pass 
-def ask_text(): 
+def ask_tag(records): 
+    all_tags = set()
+    for record in records: 
+        tags = record.tags
+        if not tags : 
+            continue
+        for tag in tags : 
+            clean_tag = tag.strip().lower()
+            all_tags.add(clean_tag)
     while True: 
-        user = input("Tag/Hostname or Enter to pass ").strip()
-        if not user : 
-            return None 
-        else : 
-            return user
+        user_tag = input("TagName or Enter to pass: ").strip()
+        if not user_tag: 
+            return None
+        if user_tag not in all_tags: 
+            print("TagName not in data")
+            continue 
+        return user_tag
+def ask_hostname(): 
+#Chưa hoàn thiện phần này
+    while True: 
+        user_hostname = input("Hostname or Enter to pass: ")
+        if not user_hostname: 
+            return None
 def ask_date(): 
     while True: 
         user_date = input("Date[YYYY-MM-DD] or Enter to pass: ").strip()
         if not user_date : 
             return None 
         try : 
-            convert_to_datetype = datetime.strptime(user_date, "%Y-%m-%d")
+            convert_to_datetype = date.strptime(user_date, "%Y-%m-%d")
             return convert_to_datetype
         except ValueError: 
             print("Ngày không hợp lệ")
 def ask_status():
     while True: 
-        status = input("Status[online/offline] or Enter to pass: ").strip()
-        if not status : 
+        user_status = input("Status[online/offline] or Enter to pass: ").strip()
+        if not user_status : 
             return None 
-        clear_status = status.lower()
+        clear_status = user_status.lower()
         if clear_status in ["online","offline"]: 
             return clear_status 
         print("Only online/offline")
@@ -61,8 +77,4 @@ def ask_status():
 # The menu doesn't work if find_duplicate and find_malformed return None when they don't find any problem
 if __name__ == "__main__": 
     menu()
-'''Mình muốn nó như thế nào 
-- Hiện tại mình có các chức năng là local_filtering, summarize, check_quality 
-- Với local_filtering thì mình mong muốn là người dùng không phải manually 
-gọi hàm truyền tham số mà chỉ cần cho tên tag
-'''
+    

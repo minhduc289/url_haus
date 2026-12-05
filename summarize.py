@@ -45,4 +45,9 @@ def generate_local_report(records: list) ->dict:
             "reporter_counts": most_frequent(reporter_counts,2), 
             "tag_counts": most_frequent(tag_counts,2)}
 #When I add count_frequency in insde the most_frequent function, it results in what if I don't need count frequency. 
-
+if __name__ == "__main__" : 
+    a = load_file("Dataset_2026-11-25.json")
+    print(generate_local_report(a))
+'''
+vấn đề vẫn là output đang được biểu diễn dưới dạng dict khó đọc
+'''

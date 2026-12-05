@@ -50,6 +50,5 @@ class ThreatRecord:
     @property
     def path(self) -> str:
         return self._parsed_url.path
-    
 # I have to parse datetime to obj.date = date obj.time = time 
 # How can I do this ? 
