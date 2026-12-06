@@ -1,15 +1,15 @@
 from load_data import load_file
 from datetime import date
 def filter_by_tag (records, tag = None) -> list: 
-# It works but the output is hard to read
     list_tag = []
     if not tag : 
         return records
+    clean_tag = tag.strip().lower()
     for record in records : 
         if not record.tags: 
             continue
         else : 
-            if tag in record.tags: 
+            if clean_tag in [t.strip().lower() for t in record.tags]: 
                 list_tag.append(record)
     return list_tag
 def filter_by_status (records, status = None) -> list: 
@@ -19,15 +19,12 @@ def filter_by_status (records, status = None) -> list:
     for record in records : 
         if record.url_status: 
             if record.url_status == status : 
-# an empty list is equal to not record tag 
                 list_status.append(record)
     return list_status
-def filter_by_date(records, date_from = None, date_to = None ):
-# Users have to write the parameters in date_type    
+def filter_by_date(records, date_from = None, date_to = None ): 
     list_records = []
     if not date_from and not date_to : 
         return records
-# các trường hợp edge case là nếu date_from > date_to thì sao, khoảng thời gian out of range, hai khoảng thời gian bằng nhau
     for record in records :
         if not record.date : 
             continue
@@ -41,15 +38,16 @@ def filter_by_date(records, date_from = None, date_to = None ):
             if record.date <= date_to:
                 list_records.append(record)
     return list_records
-def filter_by_hostname(records, hostname = None):
-# chưa xử lí được edge cases ở hàm này    
+def filter_by_hostname(records, hostname = None):  
     if not hostname : 
         return records 
+    hostname = hostname.strip().lower().lstrip(".")
+    dotted = "." + hostname
     list_record = []
     for record in records : 
         if not record.hostname: 
             continue 
-        if record.hostname == hostname or record.hostname.endswith(hostname): 
+        if record.hostname == hostname or record.hostname.endswith(dotted): 
             list_record.append(record)
     return list_record
 def filter_records(records, tag=None, status=None, hostname = None, date_from = None, date_to = None):
@@ -58,11 +56,3 @@ def filter_records(records, tag=None, status=None, hostname = None, date_from = 
     result = filter_by_hostname(result, hostname)
     result = filter_by_date(result, date_from, date_to)
     return result
-a = load_file("dataset.json")
-print(filter_by_hostname(a,"10"))
-'''
-Need to fix : 
-Output : the program prints the list of objects ==> Hard to read
-Filter_by_date : users have to manually right date_type 
-More advanced : CLI users choose which tasks
-'''

@@ -11,7 +11,7 @@ def menu():
         print("2. Filter")
         print("3. Check Quailty")
         print("4. Exit")
-        user = input("Type number command: ").strip() # có nên để int ở đây không
+        user = input("Type number command: ").strip()
         if user not in ["1","2","3","4"] : 
             print("====WRONG TYPE - Only 1-4====")
             continue
@@ -39,7 +39,7 @@ def ask_tag(records):
             clean_tag = tag.strip().lower()
             all_tags.add(clean_tag)
     while True: 
-        user_tag = input("TagName or Enter to pass: ").strip()
+        user_tag = input("TagName or Enter to pass: ").strip().lower()
         if not user_tag: 
             return None
         if user_tag not in all_tags: 

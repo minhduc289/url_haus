@@ -1,19 +1,16 @@
 from urllib.parse import urlparse, urlsplit
 from datetime import datetime, timezone
 from load_data import load_file
-#
 def find_duplicated_url(records):
-    count = {}
-    for obj in records: 
-        url = obj.url 
-        count[url] = count.get(url, 0) + 1 
+    group_urls = {}
+    for record in records: 
+        url = record.url 
+        group_urls.setdefault(url,[]).append(record.id)
     duplicated = {}
-    for key,value in count.items(): 
-        if value > 1 : 
+    for key,value in group_urls.items(): 
+        if len(value) > 1 : 
             duplicated[key] = value
     return duplicated
-        
-
 def check_malformed_url(url):
     errors = []
     if not isinstance(url, str):
@@ -36,8 +33,6 @@ def check_malformed_url(url):
 
         if not parsed.hostname:
             errors.append("Missing hostname")
-
-        # Accessing port can raise ValueError
         if parsed.port is not None:
             if not 1 <= parsed.port <= 65535:
                 errors.append("Invalid port number")
@@ -51,7 +46,7 @@ def summarize_malformed_urls(records):
 #error = []
     total_malformed = 0 
     for record in records : 
-        error = check_malformed_url(record)
+        error = check_malformed_url(record.url)
         if error: 
             total_malformed += 1 
     return {"total_malformed": total_malformed}
@@ -70,25 +65,15 @@ def find_malformed_urls(records):
     return malformed
 
 def check_datetime(record):
-    # 1. Check for None FIRST before calling .strip()
     if record.dateadded is None or not str(record.dateadded).strip():
         return ["Timestamp is missing"]
-
-    date_str = record.dateadded.replace("UTC", "").strip()
-
-    # 2. Parse the datetime (do NOT return early here)
-    try:
-        date_obj = datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
-    except ValueError:
-        return ["Invalid format or Invalid date"]
-
+    record_date = record.date
+    if record_date is None: 
+        return ["Invalid format or Invalid date"] 
     # 3. Check if the valid timestamp is in the future
-    now = datetime.now(timezone.utc)
-    aware_datetime = date_obj.replace(tzinfo=timezone.utc)
-    if aware_datetime > now:
+    now = datetime.now(timezone.utc).date()
+    if record_date > now:
         return ["Timestamp is in the future"]
-
-    # 4. Return valid only after passing all checks
     return []
 def find_invalid_datetime(list_objs):
     invalid_obj = []
@@ -101,5 +86,3 @@ def find_invalid_datetime(list_objs):
                 "error" : error
             }) 
     return invalid_obj 
-# inconsistent dict keys (errors vs error)
-# Order of checks in check_malformerd_url 

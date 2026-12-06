@@ -1,0 +1,526 @@
+{
+ "9000001": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://192.0.2.10/l.sh",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "elf",
+    "mirai"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000001/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000002": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "https://example.com/files/setup.zip",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "zip"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000002/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000003": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://example.org:8080/a/b.exe",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "exe"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000003/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000004": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "ftp://files.example.net/pub/x.bin",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000004/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000005": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "HTTP://EXAMPLE.COM/UPPER",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "Mozi"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000005/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000006": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "https://raw.example.com/user/repo/main/run.ps1?x=1&y=2",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "ps1",
+    "github"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000006/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000007": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://198.51.100.7/bins/arm7",
+   "url_status": "offline",
+   "last_online": null,
+   "threat": "malware_download",
+   "tags": [
+    "elf"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000007/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000008": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "https://sub.domain.example.co.uk/p",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "apk "
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000008/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000009": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://203.0.113.45:80/index.php",
+   "url_status": "offline",
+   "last_online": null,
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000009/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000010": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "https://example.dev/a%20b/file.zip",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "zip"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000010/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000011": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://dup-one.example.com/payload.bin",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "elf"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000011/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000012": [
+  {
+   "dateadded": "2026-11-11 10:00:00 UTC",
+   "url": "http://dup-one.example.com/payload.bin",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "elf"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000012/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000013": [
+  {
+   "dateadded": "2026-11-12 11:00:00 UTC",
+   "url": "http://dup-one.example.com/payload.bin",
+   "url_status": "offline",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "elf"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000013/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000014": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "https://dup-two.example.org/a.zip",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "zip"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000014/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000015": [
+  {
+   "dateadded": "2026-11-13 12:00:00 UTC",
+   "url": "https://dup-two.example.org/a.zip",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "zip"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000015/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000016": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://Near.example.com/a/",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "exe"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000016/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000017": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://near.example.com/a",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": [
+    "exe"
+   ],
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000017/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000018": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000018/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000019": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "   ",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000019/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000020": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": " http://leading.example.com/x",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000020/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000021": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://trailing.example.com/x ",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000021/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000022": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://bad host.example.com/x",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000022/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000023": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "evil.example.com/payload.exe",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000023/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000024": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "gopher://example.org/x",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000024/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000025": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "hxxp://defanged.example.com/x",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000025/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000026": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000026/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000027": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http:///path/only",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000027/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000028": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://example.com:0/x",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000028/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000029": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://example.com:99999/x",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000029/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000030": [
+  {
+   "dateadded": "2026-11-10 09:15:30 UTC",
+   "url": "http://example.com:abc/x",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000030/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000032": [
+  {
+   "dateadded": null,
+   "url": "https://example.com/ok/d1",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000032/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000033": [
+  {
+   "dateadded": "",
+   "url": "https://example.com/ok/d2",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000033/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000034": [
+  {
+   "dateadded": "   ",
+   "url": "https://example.com/ok/d3",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000034/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000035": [
+  {
+   "dateadded": "abc",
+   "url": "https://example.com/ok/d4",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000035/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000036": [
+  {
+   "dateadded": "2026-13-45 00:00:00 UTC",
+   "url": "https://example.com/ok/d5",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000036/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000037": [
+  {
+   "dateadded": "2026/11/15 13:27:19 UTC",
+   "url": "https://example.com/ok/d6",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000037/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000038": [
+  {
+   "dateadded": "2026-11-15T13:27:19 UTC",
+   "url": "https://example.com/ok/d7",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000038/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000039": [
+  {
+   "dateadded": "2099-01-01 00:00:00 UTC",
+   "url": "https://example.com/ok/d8",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000039/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000040": [
+  {
+   "dateadded": "2026-11-15 13:27:19",
+   "url": "https://example.com/ok/d9",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000040/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000041": [
+  {
+   "dateadded": "2026-11-15 13:27:19 utc",
+   "url": "https://example.com/ok/d10",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000041/",
+   "reporter": "test_user"
+  }
+ ],
+ "9000042": [
+  {
+   "dateadded": "",
+   "url": "",
+   "url_status": "online",
+   "last_online": "2026-11-14 08:00:00 UTC",
+   "threat": "malware_download",
+   "tags": null,
+   "urlhaus_link": "https://urlhaus.abuse.ch/url/9000042/",
+   "reporter": "test_user"
+  }
+ ]
+}
